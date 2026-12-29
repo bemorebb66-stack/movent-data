@@ -3,12 +3,17 @@
 Replay observations remain authoritative. A ticker absent from an otherwise valid
 session is restored from BVT's same-session compact dollar-volume history. The
 compact value is stored in floored USD millions, so its interval midpoint is used.
+
+A snapshot saved before its own session closed holds partial-day volume, so all of
+its observations are discarded and restored from the compact history instead.
 """
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
+
+from session_gate import snapshot_is_final
 
 
 def main() -> None:
@@ -24,12 +29,16 @@ def main() -> None:
     metadata = {str(row.get("t") or "").upper(): row for row in latest.get("stocks", []) if row.get("t")}
     args.out.mkdir(parents=True, exist_ok=True)
     repaired_total = 0
+    rejected = []
 
     for index, trading_date in enumerate(history["dates"]):
         source_path = args.snapshots / f"{trading_date}.json"
         payload = json.loads(source_path.read_text(encoding="utf-8")) if source_path.exists() else {
             "schema_version": 2, "trading_date": trading_date, "tickers": {}
         }
+        if source_path.exists() and not snapshot_is_final(payload):
+            payload["tickers"] = {}
+            rejected.append(trading_date)
         tickers = payload.setdefault("tickers", {})
         repaired = 0
         for ticker, series in history.get("stocks", {}).items():
@@ -63,7 +72,8 @@ def main() -> None:
         )
         repaired_total += repaired
 
-    print(json.dumps({"sessions": len(history["dates"]), "repaired_observations": repaired_total}, ensure_ascii=False))
+    print(json.dumps({"sessions": len(history["dates"]), "repaired_observations": repaired_total,
+                      "rejected_unfinished_snapshots": rejected}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

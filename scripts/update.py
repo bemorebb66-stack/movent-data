@@ -23,6 +23,7 @@ import re
 import gzip
 import threading
 from model_v1 import sequence, context, MIN_LIQUIDITY
+from session_gate import collected_after_close
 
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION_FINAL_HOURS = {'US':17, 'KR':17, 'JP':17, 'CN':16, 'HK':16, 'TW':16}
@@ -278,12 +279,16 @@ def us_country(cfg, fetched, now, previous):
     upstream=ROOT/'work'/'bvt'
     raw=json.loads((upstream/'data.json').read_text())
     if previous and raw['market_date']<previous['asOf']:raise ValueError('BVT date regression')
+    # This run may start after the close and still read a file BVT saved at midday.
+    if not collected_after_close(raw['market_date'],raw.get('updated'),cfg['timezone'],cfg['finalHour'],cfg.get('finalMinute',0)):
+        raise ValueError(f"BVT data for {raw['market_date']} was collected before the session closed: {raw.get('updated')}")
     normalized=ROOT/'work'/'normalized'
     subprocess.run([sys.executable,str(ROOT/'scripts/normalize_bvt_snapshots.py'),'--latest-data',str(upstream/'data.json'),'--history',str(upstream/'history.json'),'--snapshots',str(upstream/'replay_data/snapshots'),'--out',str(normalized)],check=True)
     from build_v1 import build
     from promote_artifact import validate
     payload,universe,_=build(normalized,upstream/'data.json')
     validate(payload)
+    if payload['asOf']!=raw['market_date']:raise ValueError('BVT history and latest data are for different sessions')
     stocks=payload['stocks']
     membership={s['ticker']:[m['slug'] for m in payload['markets'] if s['ticker'] in m['constituents']] for s in stocks}
     for s in stocks:
