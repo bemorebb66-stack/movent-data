@@ -9,7 +9,7 @@ def selected_countries(event, cron, country='all', now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     codes=list(CONFIG) if country=='all' else [country]
     if event!='schedule':return codes
-    asia=cron in ('0 8 * * *','30 8 * * *','0 9 * * *')
+    asia=cron in ('0 8 * * *','30 8 * * *','0 9 * * *','0 0 * * *')
     codes=[c for c in CONFIG if (c!='US')==asia]
     if cron in ('0 8 * * *','0 22 * * *'):return codes
     # Retry runs leave countries with the required validated session untouched.

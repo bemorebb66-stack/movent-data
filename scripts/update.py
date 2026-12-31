@@ -26,6 +26,8 @@ from model_v1 import sequence, context, MIN_LIQUIDITY
 from session_gate import collected_after_close
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_SOURCE_LAG = 2      # Sessions the source may trail the exchange calendar.
+SESSION_COVERAGE = .85  # Share of recently traded stocks a session needs.
 COLLECTION_FINAL_HOURS = {'US':17, 'KR':17, 'JP':17, 'CN':16, 'HK':16, 'TW':16}
 def collection_config(markets):
     return {code:{**cfg, 'finalHour':COLLECTION_FINAL_HOURS[code], 'finalMinute':10 if code=='HK' else 0} for code,cfg in markets.items()}
@@ -111,7 +113,8 @@ def parse_bars(result, cfg, now, require_currency=True):
 
 def schedule(cfg, now):
     import exchange_calendars as xc
-    start = dt.date(now.year, 1, 1)
+    # In early January the latest session is still last year's, so cover December too.
+    start = dt.date(now.year-1, 12, 1)
     end = dt.date(now.year, 12, 31)
     cal = xc.get_calendar(cfg['calendar'], start=start.isoformat(), end=end.isoformat())
     sessions = {d.date().isoformat() for d in cal.sessions}
@@ -189,6 +192,20 @@ def completed_session_dates(cfg, now, start):
         day += dt.timedelta(days=1)
     return dates
 
+def latest_covered_sessions(dates, histories):
+    """Drop trailing sessions that the source has not published for most stocks yet.
+
+    Yahoo can leave the newest daily bar empty for hours after midnight. Without
+    this, one missing day hides the complete session before it.
+    """
+    recent=dates[-1-MAX_SOURCE_LAG:]
+    def traded(bars,day):return bool(bars.get(day) and bars[day].get('volume'))
+    active=[bars for bars in histories if any(traded(bars,d) for d in recent)]
+    for lag in range(MAX_SOURCE_LAG+1):
+        day=dates[-1-lag]
+        if active and sum(traded(bars,day) for bars in active)>=SESSION_COVERAGE*len(active):return dates[:len(dates)-lag]
+    raise ValueError('Latest completed session not yet available: '+dates[-1])
+
 def foreign_country(code, cfg, fetched, now, previous):
     if len(cfg['stocks'])<cfg.get('minimumTracked',0):raise ValueError('Tracking universe below validated minimum; preserve last good country')
     # Index quote availability must not truncate otherwise completed stock sessions.
@@ -196,6 +213,11 @@ def foreign_country(code, cfg, fetched, now, previous):
     if not reference:raise ValueError('No reference history for baseline start')
     dates=completed_session_dates(cfg, now, min(reference))
     if len(dates)<81:raise ValueError('Insufficient reference sessions')
+    histories=[]
+    for meta in cfg['stocks']:
+        try:histories.append(parse_bars(fetched[meta[0]],cfg,now))
+        except Exception:pass  # The loop below records why this stock is unavailable.
+    dates=latest_covered_sessions(dates,histories)
     stocks=[];tracked=[]
     for meta in cfg['stocks']:
         ticker=meta[0];row=None;reason='시세 공급원에서 가격·거래량 이력을 가져오지 못했습니다. 다음 수집 때 다시 확인합니다.'
@@ -346,7 +368,7 @@ def main():
             if data:fetched[symbol]=data
             else:failures[symbol]=error
             if count%200==0:print('Collected',count,'/',len(symbols),'symbols;',len(failures),'unavailable',flush=True)
-    countries=dict(previous['countries']);errors={}
+    countries=dict(previous['countries']);errors={};pending={}
     for data in countries.values():data.setdefault('sourceRevision',previous.get('generatedAt',now.isoformat()))
     for code,cfg in CONFIG.items():
         try:
@@ -354,7 +376,10 @@ def main():
             candidate=us_country(cfg,fetched,now,old) if code=='US' else foreign_country(code,cfg,fetched,now,old)
             local_day=now.astimezone(ZoneInfo(cfg['timezone'])).date()
             expected=completed_session_dates(cfg,now,(local_day-dt.timedelta(days=14)).isoformat())[-1]
-            if candidate['asOf'] < expected:raise ValueError('Latest completed session not yet available: '+expected)
+            if candidate['asOf'] < expected:
+                if code=='US':raise ValueError('Latest completed session not yet available: '+expected)
+                # Publish the newest complete session; retries keep looking for this one.
+                pending[code]=expected
             countries[code]=candidate
             countries[code]['lastSuccessAt']=dt.datetime.now(dt.timezone.utc).isoformat()
             countries[code]['sourceRevision']=countries[code]['lastSuccessAt']
@@ -379,7 +404,7 @@ def main():
                 atomic_write(target,existing)
             except (ValueError,KeyError,TypeError):pass
     completed=dt.datetime.now(dt.timezone.utc).isoformat()
-    status={'startedAt':now.isoformat(),'checkedAt':completed,'universeRefresh':definitions.get('universeRefresh',{}),'errors':errors,'failedSymbols':failures,'countries':{code:{'asOf':data['asOf'],'stocks':len(data['stocks'])} for code,data in countries.items()}}
+    status={'startedAt':now.isoformat(),'checkedAt':completed,'universeRefresh':definitions.get('universeRefresh',{}),'errors':errors,'pendingSessions':pending,'failedSymbols':failures,'countries':{code:{'asOf':data['asOf'],'stocks':len(data['stocks'])} for code,data in countries.items()}}
     atomic_write(ROOT/'data/status.json',status)
     if not countries:raise RuntimeError('No valid country. Previous data preserved.')
     # A complete initial release is required; later failures preserve each country's last good data.

@@ -7,6 +7,8 @@ on:
     # Retry only missing/failed markets, 30 and 60 minutes after primary.
     - cron: '30 8 * * *'
     - cron: '0 9 * * *'
+    # Next morning 09:00 KST: the source often fills the last Asian session overnight.
+    - cron: '0 0 * * *'
     - cron: '30 22 * * *'
     - cron: '0 23 * * *'
   workflow_dispatch:
