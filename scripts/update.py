@@ -349,10 +349,8 @@ def main():
             candidate=us_country(cfg,fetched,now,old) if code=='US' else foreign_country(code,cfg,fetched,now,old)
             local_day=now.astimezone(ZoneInfo(cfg['timezone'])).date()
             expected=completed_session_dates(cfg,now,(local_day-dt.timedelta(days=14)).isoformat())[-1]
-            if candidate['asOf'] < expected:
-                if code=='US':raise ValueError('Latest completed session not yet available: '+expected)
-                # Publish the newest complete session; retries keep looking for this one.
-                pending[code]=expected
+            # Publish the newest complete session; retries keep looking for the expected one.
+            if candidate['asOf'] < expected:pending[code]=expected
             countries[code]=candidate
             countries[code]['lastSuccessAt']=dt.datetime.now(dt.timezone.utc).isoformat()
             countries[code]['sourceRevision']=countries[code]['lastSuccessAt']

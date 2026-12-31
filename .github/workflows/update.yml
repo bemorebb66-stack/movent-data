@@ -4,7 +4,7 @@ on:
     # Primary starts: Korea 17:00 KST, US 07:00 KST (fixed Korean time).
     - cron: '0 8 * * *'
     - cron: '0 22 * * *'
-    # Retry only missing/failed markets, 30 and 60 minutes after primary.
+    # Every other start retries whichever market is still missing its latest session.
     - cron: '30 8 * * *'
     - cron: '0 9 * * *'
     # Next morning 09:00 KST: the source often fills the last Korean session overnight.

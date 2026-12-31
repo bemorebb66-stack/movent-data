@@ -10,12 +10,13 @@ class CollectionTests(unittest.TestCase):
     def test_primary_splits_korea_and_us(self):
         self.assertEqual(c.selected_countries('schedule','0 22 * * *'),['US'])
         self.assertEqual(c.selected_countries('schedule','0 8 * * *'),['KR'])
-    def test_morning_catch_up_only_selects_late_korean_market(self):
+    def test_every_retry_selects_all_late_markets(self):
         feed={'countries':{code:{'asOf':'2026-10-30'} for code in c.CONFIG}}
         feed['countries']['KR']['asOf']=feed['countries']['US']['asOf']='2026-10-29'
         def read(path,*args,**kwargs):return __import__('json').dumps(feed if path.name=='global.json' else {'errors':{}})
         with patch.object(Path,'read_text',read),patch.object(c,'completed_session_dates',return_value=['2026-10-30']):
-            self.assertEqual(c.selected_countries('schedule','0 0 * * *',now=dt.datetime(2026,10,31,tzinfo=dt.timezone.utc)),['KR'])
+            for cron in ('30 8 * * *','0 9 * * *','0 0 * * *','30 22 * * *','0 23 * * *'):
+                self.assertEqual(set(c.selected_countries('schedule',cron,now=dt.datetime(2026,10,31,tzinfo=dt.timezone.utc))),{'KR','US'})
     def test_cutoffs_allow_kst_schedule_without_accepting_intraday_bars(self):
         self.assertEqual(update.CONFIG['KR']['finalHour'],17)
         self.assertEqual(update.CONFIG['US']['finalHour'],17)
