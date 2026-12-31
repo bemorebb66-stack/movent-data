@@ -81,7 +81,7 @@ def reaction_session(event, country):
  t=timestamp(event.get('officialAt') or event.get('publishedAt'))
  if not t:return None,'발표 시각 미확인'
  schedule=country['schedule'];local=dt.datetime.fromisoformat(t).astimezone(ZoneInfo(schedule['timezone']));day=local.date()
- close={'KR':(15,30),'US':(16,0),'JP':(15,30),'CN':(15,0),'HK':(16,0),'TW':(13,30)}[event['country']]
+ close={'KR':(15,30),'US':(16,0)}[event['country']]
  if (local.hour,local.minute)>=close:day+=dt.timedelta(days=1);phase='장 마감 후'
  else:phase='장 시작 전' if local.hour<9 or event['country']=='US' and (local.hour,local.minute)<(9,30) else '장중'
  for _ in range(15):

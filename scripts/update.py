@@ -18,8 +18,6 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
-from html.parser import HTMLParser
-import re
 import gzip
 import threading
 from model_v1 import sequence, context, MIN_LIQUIDITY
@@ -28,9 +26,9 @@ from session_gate import collected_after_close
 ROOT = Path(__file__).resolve().parents[1]
 MAX_SOURCE_LAG = 2      # Sessions the source may trail the exchange calendar.
 SESSION_COVERAGE = .85  # Share of recently traded stocks a session needs.
-COLLECTION_FINAL_HOURS = {'US':17, 'KR':17, 'JP':17, 'CN':16, 'HK':16, 'TW':16}
+COLLECTION_FINAL_HOURS = {'US':17, 'KR':17}
 def collection_config(markets):
-    return {code:{**cfg, 'finalHour':COLLECTION_FINAL_HOURS[code], 'finalMinute':10 if code=='HK' else 0} for code,cfg in markets.items()}
+    return {code:{**cfg, 'finalHour':COLLECTION_FINAL_HOURS[code], 'finalMinute':0} for code,cfg in markets.items()}
 CONFIG = collection_config(json.loads((ROOT / 'config.json').read_text())['markets'])
 _rate_lock=threading.Lock()
 _next_request=0.0
@@ -55,7 +53,6 @@ def read_json(url):
     raise last
 
 def chart(symbol):
-    if symbol == '^TOPX': return topix_chart()
     path=ROOT/'work'/'chart-cache'/(quote(symbol,safe='')+'.json.gz')
     try:
         if time.time()-path.stat().st_mtime<1800:
@@ -69,30 +66,6 @@ def chart(symbol):
     with gzip.open(temporary,'wt',encoding='utf-8') as f:json.dump(result[0],f,separators=(',',':'))
     os.replace(temporary,path)
     return result[0]
-
-def topix_chart():
-    class TableParser(HTMLParser):
-        def __init__(self):super().__init__();self.rows=[];self.row=None;self.cell=None
-        def handle_starttag(self,tag,attrs):
-            if tag=='tr':self.row=[]
-            if tag in ('td','th') and self.row is not None:self.cell=''
-        def handle_data(self,text):
-            if self.cell is not None:self.cell+=text
-        def handle_endtag(self,tag):
-            if tag in ('td','th') and self.cell is not None:self.row.append(self.cell.strip());self.cell=None
-            if tag=='tr' and self.row is not None:self.rows.append(self.row);self.row=None
-    url='https://finance.yahoo.co.jp/quote/998405.T/history'
-    with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:html=response.read().decode('utf-8')
-    table=TableParser();table.feed(html)
-    rows={}
-    for row in table.rows:
-        if len(row)>=5 and re.fullmatch(r'\d{4}/\d{1,2}/\d{1,2}',row[0]):
-            date=dt.datetime.strptime(row[0],'%Y/%m/%d').replace(hour=9,tzinfo=ZoneInfo('Asia/Tokyo'))
-            price=float(row[4].replace(',',''))
-            if math.isfinite(price) and price>0:rows[int(date.timestamp())]=price
-    dates=sorted(rows)
-    if len(dates)<2:raise ValueError('TOPIX history unavailable')
-    return {'meta':{'currency':'JPY','instrumentType':'INDEX','source':'Yahoo Finance Japan','sourceUrl':url},'timestamp':dates,'indicators':{'quote':[{'close':[rows[d] for d in dates],'volume':[None]*len(dates)}]}}
 
 def parse_bars(result, cfg, now, require_currency=True):
     if require_currency and result.get('meta', {}).get('currency') != cfg['currency']:
@@ -135,7 +108,7 @@ def stock_row(meta, bars, dates, code, cfg):
     def change(n):
         earlier=rows[-1-n] if len(rows)>n else None
         return round(row['score']-earlier['score'],1) if earlier else None
-    venue={'KR':'XKRX','JP':'XTKS','TW':'XTAI','HK':'XHKG','CN':'XSHG' if ticker.endswith('.SS') else 'XSHE'}[code]
+    venue={'KR':'XKRX'}[code]
     # Stable category slugs are local to the country and never point to US categories.
     sector_slug=code.lower()+'-s-'+sector
     industry_slug=code.lower()+'-i-'+industry
@@ -292,7 +265,7 @@ def index_quotes(cfg, fetched, now):
             prev=bars[dates[-2]]['close'] if len(dates)>1 else None
             change=round(100*(last/prev-1),2) if isinstance(prev,(int,float)) and math.isfinite(prev) and prev>0 else None
             meta=fetched[symbol].get('meta',{})
-            results.append({'slug':slug,'name':name,'symbol':'998405.T' if symbol=='^TOPX' else symbol,'date':dates[-1],'price':round(last,2),'changePct':change,'status':'ready','source':meta.get('source','Yahoo Finance'),'sourceUrl':meta.get('sourceUrl'),'dateBasis':date_basis})
+            results.append({'slug':slug,'name':name,'symbol':symbol,'date':dates[-1],'price':round(last,2),'changePct':change,'status':'ready','source':meta.get('source','Yahoo Finance'),'sourceUrl':meta.get('sourceUrl'),'dateBasis':date_basis})
         except Exception:
             results.append({'slug':slug,'name':name,'symbol':symbol,'date':None,'price':None,'changePct':None,'status':'unavailable'})
     return results
