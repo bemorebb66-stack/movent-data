@@ -1,0 +1,6 @@
+import {MoventScore} from "./MoventScore";
+import {activityTitle,qualityText,type ResearchStock} from "../lib/research";
+import {WatchButton} from "./Watchlist";
+export function ResearchCard({stock,index}:{stock:ResearchStock;index?:number}){
+  return <article className="research-card"><div className="candidate-top"><span className="candidate-number">{index!==undefined?String(index+1).padStart(2,"0"):"관심 후보"}</span><span className="activity-tag">{stock.anomalous?"이례적 활동":"거래 증가"}</span></div><a className="candidate-identity" href={`/stocks/${stock.ticker}`}><h3>{stock.ticker}<span>↗</span></h3><p>{stock.company}</p></a><MoventScore score={stock.movent} change={stock.change5d}/><p className="candidate-ratio-context">직전 20일 중앙 거래대금 대비 <b>{stock.ratio20.toFixed(2)}배</b></p><h4>{activityTitle(stock)}</h4><ul className="candidate-evidence"><li><span>반복 관측</span><b>{stock.days5}/{stock.observedDays5}일 이례적</b></li><li><span>{stock.breadthSource==="industry"?"동종 산업":"섹터 대체"}</span><b>{stock.breadthAvailable?`${stock.breadthCount}/${stock.breadthTotal}개 동반`:"비교 표본 부족"}</b></li></ul><p className="candidate-quality">{qualityText(stock)}</p><div className="candidate-actions"><a href={`/stocks/${stock.ticker}`}>근거 살펴보기 →</a><WatchButton ticker={stock.ticker} movent={stock.movent} asOf={stock.date} stock={stock}/></div></article>;
+}

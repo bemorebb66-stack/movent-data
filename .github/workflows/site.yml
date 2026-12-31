@@ -1,0 +1,51 @@
+name: Publish MOVENT site
+on:
+  # Rebuild whenever a collection ends, even a failed one: the pages also show delays.
+  workflow_run:
+    workflows: ['Update MOVENT markets', 'Update MOVENT crypto']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: movent-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      # The collectors push during their run, so take main as it is now.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: site
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.21.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm typecheck
+      - name: Build every page from one data commit
+        run: MOVENT_DATA_REF=$(git rev-parse HEAD) pnpm build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/out
+      - id: deploy
+        uses: actions/deploy-pages@v4

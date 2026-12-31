@@ -1,0 +1,557 @@
+{
+  "methodVersion": "v1.0",
+  "target": "Next 3 exact sessions: at least 2 with DV >= 1.5x signal-day prior-20-session median",
+  "topK": 50,
+  "development": {
+    "days": 28,
+    "from": "2026-06-16",
+    "to": "2026-07-27",
+    "baseRate": 0.113,
+    "precision50": {
+      "ratio20": 0.4814,
+      "legacy": 0.485,
+      "robust20": 0.3971,
+      "robust60": 0.4179
+    }
+  },
+  "holdout": {
+    "days": 16,
+    "from": "2026-07-31",
+    "to": "2026-08-21",
+    "baseRate": 0.1434,
+    "precision50": {
+      "ratio20": 0.7688,
+      "legacy": 0.77,
+      "robust20": 0.6913,
+      "robust60": 0.6362
+    }
+  },
+  "embargoSessions": 3,
+  "daily": [
+    {
+      "date": "2026-06-16",
+      "pool": 1590,
+      "baseRate": 0.30062893081761005,
+      "precision50": {
+        "ratio20": 0.9,
+        "legacy": 0.84,
+        "robust20": 0.86,
+        "robust60": 0.86
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "pool": 1590,
+      "baseRate": 0.25031446540880503,
+      "precision50": {
+        "ratio20": 0.64,
+        "legacy": 0.7,
+        "robust20": 0.6,
+        "robust60": 0.58
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "pool": 1590,
+      "baseRate": 0.15534591194968553,
+      "precision50": {
+        "ratio20": 0.44,
+        "legacy": 0.58,
+        "robust20": 0.26,
+        "robust60": 0.38
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "pool": 1590,
+      "baseRate": 0.15471698113207547,
+      "precision50": {
+        "ratio20": 0.7,
+        "legacy": 0.7,
+        "robust20": 0.6,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "pool": 1590,
+      "baseRate": 0.2761006289308176,
+      "precision50": {
+        "ratio20": 0.84,
+        "legacy": 0.8,
+        "robust20": 0.76,
+        "robust60": 0.74
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "pool": 1590,
+      "baseRate": 0.2779874213836478,
+      "precision50": {
+        "ratio20": 0.8,
+        "legacy": 0.76,
+        "robust20": 0.7,
+        "robust60": 0.62
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "pool": 1590,
+      "baseRate": 0.279874213836478,
+      "precision50": {
+        "ratio20": 0.88,
+        "legacy": 0.82,
+        "robust20": 0.72,
+        "robust60": 0.76
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "pool": 1590,
+      "baseRate": 0.15723270440251572,
+      "precision50": {
+        "ratio20": 0.5,
+        "legacy": 0.72,
+        "robust20": 0.34,
+        "robust60": 0.4
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "pool": 1590,
+      "baseRate": 0.11635220125786164,
+      "precision50": {
+        "ratio20": 0.64,
+        "legacy": 0.64,
+        "robust20": 0.46,
+        "robust60": 0.5
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "pool": 1590,
+      "baseRate": 0.08490566037735849,
+      "precision50": {
+        "ratio20": 0.54,
+        "legacy": 0.56,
+        "robust20": 0.34,
+        "robust60": 0.46
+      }
+    },
+    {
+      "date": "2026-07-01",
+      "pool": 1590,
+      "baseRate": 0.0660377358490566,
+      "precision50": {
+        "ratio20": 0.42,
+        "legacy": 0.38,
+        "robust20": 0.2,
+        "robust60": 0.3
+      }
+    },
+    {
+      "date": "2026-07-02",
+      "pool": 1590,
+      "baseRate": 0.0509433962264151,
+      "precision50": {
+        "ratio20": 0.48,
+        "legacy": 0.46,
+        "robust20": 0.32,
+        "robust60": 0.36
+      }
+    },
+    {
+      "date": "2026-07-06",
+      "pool": 1590,
+      "baseRate": 0.048427672955974846,
+      "precision50": {
+        "ratio20": 0.42,
+        "legacy": 0.46,
+        "robust20": 0.24,
+        "robust60": 0.34
+      }
+    },
+    {
+      "date": "2026-07-07",
+      "pool": 1590,
+      "baseRate": 0.03522012578616352,
+      "precision50": {
+        "ratio20": 0.34,
+        "legacy": 0.36,
+        "robust20": 0.2,
+        "robust60": 0.24
+      }
+    },
+    {
+      "date": "2026-07-08",
+      "pool": 1590,
+      "baseRate": 0.0220125786163522,
+      "precision50": {
+        "ratio20": 0.26,
+        "legacy": 0.24,
+        "robust20": 0.16,
+        "robust60": 0.18
+      }
+    },
+    {
+      "date": "2026-07-09",
+      "pool": 1590,
+      "baseRate": 0.025157232704402517,
+      "precision50": {
+        "ratio20": 0.28,
+        "legacy": 0.3,
+        "robust20": 0.22,
+        "robust60": 0.24
+      }
+    },
+    {
+      "date": "2026-07-10",
+      "pool": 1590,
+      "baseRate": 0.03710691823899371,
+      "precision50": {
+        "ratio20": 0.18,
+        "legacy": 0.2,
+        "robust20": 0.18,
+        "robust60": 0.16
+      }
+    },
+    {
+      "date": "2026-07-13",
+      "pool": 1591,
+      "baseRate": 0.05279698302954117,
+      "precision50": {
+        "ratio20": 0.3,
+        "legacy": 0.32,
+        "robust20": 0.26,
+        "robust60": 0.24
+      }
+    },
+    {
+      "date": "2026-07-14",
+      "pool": 1591,
+      "baseRate": 0.0666247642991829,
+      "precision50": {
+        "ratio20": 0.48,
+        "legacy": 0.36,
+        "robust20": 0.52,
+        "robust60": 0.46
+      }
+    },
+    {
+      "date": "2026-07-15",
+      "pool": 1585,
+      "baseRate": 0.050473186119873815,
+      "precision50": {
+        "ratio20": 0.36,
+        "legacy": 0.3,
+        "robust20": 0.28,
+        "robust60": 0.3
+      }
+    },
+    {
+      "date": "2026-07-16",
+      "pool": 1584,
+      "baseRate": 0.03345959595959596,
+      "precision50": {
+        "ratio20": 0.3,
+        "legacy": 0.32,
+        "robust20": 0.26,
+        "robust60": 0.26
+      }
+    },
+    {
+      "date": "2026-07-17",
+      "pool": 1580,
+      "baseRate": 0.032278481012658226,
+      "precision50": {
+        "ratio20": 0.26,
+        "legacy": 0.28,
+        "robust20": 0.2,
+        "robust60": 0.22
+      }
+    },
+    {
+      "date": "2026-07-20",
+      "pool": 1578,
+      "baseRate": 0.051964512040557666,
+      "precision50": {
+        "ratio20": 0.36,
+        "legacy": 0.34,
+        "robust20": 0.34,
+        "robust60": 0.4
+      }
+    },
+    {
+      "date": "2026-07-21",
+      "pool": 1270,
+      "baseRate": 0.07874015748031496,
+      "precision50": {
+        "ratio20": 0.18,
+        "legacy": 0.18,
+        "robust20": 0.22,
+        "robust60": 0.22
+      }
+    },
+    {
+      "date": "2026-07-22",
+      "pool": 1274,
+      "baseRate": 0.07378335949764521,
+      "precision50": {
+        "ratio20": 0.3,
+        "legacy": 0.32,
+        "robust20": 0.3,
+        "robust60": 0.28
+      }
+    },
+    {
+      "date": "2026-07-23",
+      "pool": 1212,
+      "baseRate": 0.09158415841584158,
+      "precision50": {
+        "ratio20": 0.54,
+        "legacy": 0.52,
+        "robust20": 0.48,
+        "robust60": 0.5
+      }
+    },
+    {
+      "date": "2026-07-24",
+      "pool": 2129,
+      "baseRate": 0.13057773602630343,
+      "precision50": {
+        "ratio20": 0.64,
+        "legacy": 0.6,
+        "robust20": 0.62,
+        "robust60": 0.54
+      }
+    },
+    {
+      "date": "2026-07-27",
+      "pool": 2564,
+      "baseRate": 0.16458658346333854,
+      "precision50": {
+        "ratio20": 0.5,
+        "legacy": 0.52,
+        "robust20": 0.48,
+        "robust60": 0.52
+      }
+    },
+    {
+      "date": "2026-07-28",
+      "pool": 2558,
+      "baseRate": 0.17318217357310398,
+      "precision50": {
+        "ratio20": 0.52,
+        "legacy": 0.44,
+        "robust20": 0.46,
+        "robust60": 0.5
+      }
+    },
+    {
+      "date": "2026-07-29",
+      "pool": 1869,
+      "baseRate": 0.15837346174424827,
+      "precision50": {
+        "ratio20": 0.58,
+        "legacy": 0.56,
+        "robust20": 0.62,
+        "robust60": 0.56
+      }
+    },
+    {
+      "date": "2026-07-30",
+      "pool": 1870,
+      "baseRate": 0.17326203208556148,
+      "precision50": {
+        "ratio20": 0.76,
+        "legacy": 0.64,
+        "robust20": 0.68,
+        "robust60": 0.6
+      }
+    },
+    {
+      "date": "2026-07-31",
+      "pool": 1780,
+      "baseRate": 0.22247191011235956,
+      "precision50": {
+        "ratio20": 0.64,
+        "legacy": 0.6,
+        "robust20": 0.68,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-08-03",
+      "pool": 1777,
+      "baseRate": 0.23466516601012943,
+      "precision50": {
+        "ratio20": 0.74,
+        "legacy": 0.64,
+        "robust20": 0.76,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-08-04",
+      "pool": 2212,
+      "baseRate": 0.22603978300180833,
+      "precision50": {
+        "ratio20": 0.76,
+        "legacy": 0.72,
+        "robust20": 0.76,
+        "robust60": 0.56
+      }
+    },
+    {
+      "date": "2026-08-05",
+      "pool": 2215,
+      "baseRate": 0.21309255079006773,
+      "precision50": {
+        "ratio20": 0.82,
+        "legacy": 0.84,
+        "robust20": 0.72,
+        "robust60": 0.68
+      }
+    },
+    {
+      "date": "2026-08-06",
+      "pool": 2272,
+      "baseRate": 0.18661971830985916,
+      "precision50": {
+        "ratio20": 0.9,
+        "legacy": 0.8,
+        "robust20": 0.82,
+        "robust60": 0.76
+      }
+    },
+    {
+      "date": "2026-08-07",
+      "pool": 2184,
+      "baseRate": 0.16804029304029305,
+      "precision50": {
+        "ratio20": 0.86,
+        "legacy": 0.78,
+        "robust20": 0.66,
+        "robust60": 0.76
+      }
+    },
+    {
+      "date": "2026-08-10",
+      "pool": 2531,
+      "baseRate": 0.14934808376135913,
+      "precision50": {
+        "ratio20": 0.88,
+        "legacy": 0.82,
+        "robust20": 0.78,
+        "robust60": 0.72
+      }
+    },
+    {
+      "date": "2026-08-11",
+      "pool": 2532,
+      "baseRate": 0.11769352290679305,
+      "precision50": {
+        "ratio20": 0.78,
+        "legacy": 0.74,
+        "robust20": 0.72,
+        "robust60": 0.68
+      }
+    },
+    {
+      "date": "2026-08-12",
+      "pool": 2505,
+      "baseRate": 0.0846307385229541,
+      "precision50": {
+        "ratio20": 0.68,
+        "legacy": 0.8,
+        "robust20": 0.62,
+        "robust60": 0.56
+      }
+    },
+    {
+      "date": "2026-08-13",
+      "pool": 2589,
+      "baseRate": 0.07995365005793743,
+      "precision50": {
+        "ratio20": 0.74,
+        "legacy": 0.78,
+        "robust20": 0.64,
+        "robust60": 0.66
+      }
+    },
+    {
+      "date": "2026-08-14",
+      "pool": 2581,
+      "baseRate": 0.10151104223169315,
+      "precision50": {
+        "ratio20": 0.84,
+        "legacy": 0.82,
+        "robust20": 0.7,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-08-17",
+      "pool": 2581,
+      "baseRate": 0.13056954668733048,
+      "precision50": {
+        "ratio20": 0.82,
+        "legacy": 0.88,
+        "robust20": 0.68,
+        "robust60": 0.66
+      }
+    },
+    {
+      "date": "2026-08-18",
+      "pool": 2623,
+      "baseRate": 0.12542889820815858,
+      "precision50": {
+        "ratio20": 0.76,
+        "legacy": 0.66,
+        "robust20": 0.72,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-08-19",
+      "pool": 2652,
+      "baseRate": 0.10180995475113122,
+      "precision50": {
+        "ratio20": 0.62,
+        "legacy": 0.82,
+        "robust20": 0.64,
+        "robust60": 0.48
+      }
+    },
+    {
+      "date": "2026-08-20",
+      "pool": 2751,
+      "baseRate": 0.0806979280261723,
+      "precision50": {
+        "ratio20": 0.76,
+        "legacy": 0.84,
+        "robust20": 0.68,
+        "robust60": 0.64
+      }
+    },
+    {
+      "date": "2026-08-21",
+      "pool": 2749,
+      "baseRate": 0.07166242269916333,
+      "precision50": {
+        "ratio20": 0.7,
+        "legacy": 0.78,
+        "robust20": 0.48,
+        "robust60": 0.46
+      }
+    }
+  ],
+  "limitations": [
+    "120-session source window; current membership and retrospectively generated snapshots",
+    "Estimated baselines remain; ranking inputs are not fully point-in-time vendor data",
+    "Forward windows overlap; daily observations are not independent",
+    "This evaluates activity recurrence, not return prediction or profitability",
+    "60-day window and all thresholds are design choices, not fitted to this holdout",
+    "120-day candidate cannot be evaluated with this source length"
+  ]
+}

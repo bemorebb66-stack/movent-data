@@ -1,0 +1,7 @@
+{
+  "timezone": "Asia/Seoul",
+  "koreaTimes": ["17:00"],
+  "usTimes": ["07:00"],
+  "retryMinutes": [30, 60],
+  "graceMinutes": 60
+}

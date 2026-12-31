@@ -1,0 +1,1075 @@
+{
+  "version": "movent-taxonomy/2026-10-28.1",
+  "effectiveDate": "2026-10-28",
+  "name": "MOVENT 내부 표준 분류",
+  "notice": "공개 원본 업종명과 검수한 별칭을 연결한 자체 분류이며 공식 GICS·KSIC 코드 인증을 뜻하지 않습니다. 넓거나 모호한 원본 업종은 검수 대상으로 남깁니다.",
+  "sectors": {
+    "IT": "정보기술",
+    "COMM": "통신서비스",
+    "CD": "경기소비재",
+    "CS": "필수소비재",
+    "FIN": "금융",
+    "HEALTH": "헬스케어",
+    "IND": "산업재",
+    "MAT": "소재",
+    "ENERGY": "에너지",
+    "UTIL": "유틸리티",
+    "RE": "부동산",
+    "UNKNOWN": "섹터 미분류"
+  },
+  "sectorAliases": {
+    "정보기술": "IT",
+    "통신서비스": "COMM",
+    "경기소비재": "CD",
+    "필수소비재": "CS",
+    "금융": "FIN",
+    "헬스케어": "HEALTH",
+    "산업재": "IND",
+    "소재": "MAT",
+    "에너지": "ENERGY",
+    "유틸리티": "UTIL",
+    "부동산": "RE",
+    "섹터 미분류": "UNKNOWN",
+    "업종 미분류": "UNKNOWN",
+    "기타": "UNKNOWN",
+    "Technology": "IT",
+    "Information Technology": "IT",
+    "Communication Services": "COMM",
+    "Consumer Cyclical": "CD",
+    "Consumer Discretionary": "CD",
+    "Consumer Defensive": "CS",
+    "Consumer Staples": "CS",
+    "Financial Services": "FIN",
+    "Financials": "FIN",
+    "Healthcare": "HEALTH",
+    "Health Care": "HEALTH",
+    "Industrials": "IND",
+    "Basic Materials": "MAT",
+    "Materials": "MAT",
+    "Energy": "ENERGY",
+    "Utilities": "UTIL",
+    "Real Estate": "RE"
+  },
+  "industryRules": {
+    "KR": {
+      "반도체": {
+        "industry": "반도체 제조업",
+        "sectorId": "IT",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "자동차": {
+        "industry": "자동차용 엔진 및 자동차 제조업",
+        "sectorId": "CD",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "인터넷": {
+        "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+        "sectorId": "IT",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "철강": {
+        "industry": "1차 철강 제조업",
+        "sectorId": "MAT",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "화학": {
+        "industry": "화학",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "배터리": {
+        "industry": "일차전지 및 이차전지 제조업",
+        "sectorId": "IND",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "바이오": {
+        "industry": "바이오",
+        "sectorId": "HEALTH",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "은행": {
+        "industry": "은행 및 저축기관",
+        "sectorId": "FIN",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "배터리 소재": {
+        "industry": "배터리 소재",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "엔터테인먼트": {
+        "industry": "오디오물 출판 및 원판 녹음업",
+        "sectorId": "COMM",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "전자부품": {
+        "industry": "전자부품 제조업",
+        "sectorId": "IT",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "전자": {
+        "industry": "전자",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 부품": {
+        "industry": "자동차 신품 부품 제조업",
+        "sectorId": "CD",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "보험": {
+        "industry": "보험업",
+        "sectorId": "FIN",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "제약": {
+        "industry": "의약품 제조업",
+        "sectorId": "HEALTH",
+        "basis": "explicit-alias",
+        "reviewRequired": false
+      },
+      "반도체 장비": {
+        "industry": "반도체 장비",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 금융업": {
+        "industry": "기타 금융업",
+        "sectorId": "FIN",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기타 전문 도매업": {
+        "industry": "기타 전문 도매업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "일반 목적용 기계 제조업": {
+        "industry": "일반 목적용 기계 제조업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "항공기,우주선 및 부품 제조업": {
+        "industry": "항공기,우주선 및 부품 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "보험업": {
+        "industry": "보험업",
+        "sectorId": "FIN",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "일차전지 및 이차전지 제조업": {
+        "industry": "일차전지 및 이차전지 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "담배 제조업": {
+        "industry": "담배 제조업",
+        "sectorId": "CS",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업": {
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "선박 및 보트 건조업": {
+        "industry": "선박 및 보트 건조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "전기 통신업": {
+        "industry": "전기 통신업",
+        "sectorId": "COMM",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "석유 정제품 제조업": {
+        "industry": "석유 정제품 제조업",
+        "sectorId": "ENERGY",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "건축기술, 엔지니어링 및 관련 기술 서비스업": {
+        "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "전기업": {
+        "industry": "전기업",
+        "sectorId": "UTIL",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "컴퓨터 프로그래밍, 시스템 통합 및 관리업": {
+        "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "특수 목적용 기계 제조업": {
+        "industry": "특수 목적용 기계 제조업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "해상 운송업": {
+        "industry": "해상 운송업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기타 화학제품 제조업": {
+        "industry": "기타 화학제품 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "토목 건설업": {
+        "industry": "토목 건설업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "은행 및 저축기관": {
+        "industry": "은행 및 저축기관",
+        "sectorId": "FIN",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기타 운송관련 서비스업": {
+        "industry": "기타 운송관련 서비스업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "항공 여객 운송업": {
+        "industry": "항공 여객 운송업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "금융 지원 서비스업": {
+        "industry": "금융 지원 서비스업",
+        "sectorId": "FIN",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "1차 비철금속 제조업": {
+        "industry": "1차 비철금속 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "그외 기타 운송장비 제조업": {
+        "industry": "그외 기타 운송장비 제조업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "무기 및 총포탄 제조업": {
+        "industry": "무기 및 총포탄 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "그외 기타 개인 서비스업": {
+        "industry": "그외 기타 개인 서비스업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "전자부품 제조업": {
+        "industry": "전자부품 제조업",
+        "sectorId": "IT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "소프트웨어 개발 및 공급업": {
+        "industry": "소프트웨어 개발 및 공급업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 식품 제조업": {
+        "industry": "기타 식품 제조업",
+        "sectorId": "CS",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "오디오물 출판 및 원판 녹음업": {
+        "industry": "오디오물 출판 및 원판 녹음업",
+        "sectorId": "COMM",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "고무제품 제조업": {
+        "industry": "고무제품 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기초 화학물질 제조업": {
+        "industry": "기초 화학물질 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "자연과학 및 공학 연구개발업": {
+        "industry": "자연과학 및 공학 연구개발업",
+        "sectorId": "UNKNOWN",
+        "basis": "industry-map",
+        "reviewRequired": true
+      },
+      "반도체 제조업": {
+        "industry": "반도체 제조업",
+        "sectorId": "IT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "건물 건설업": {
+        "industry": "건물 건설업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "절연선 및 케이블 제조업": {
+        "industry": "절연선 및 케이블 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "경비, 경호 및 탐정업": {
+        "industry": "경비, 경호 및 탐정업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "상품 중개업": {
+        "industry": "상품 중개업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "1차 철강 제조업": {
+        "industry": "1차 철강 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "유원지 및 기타 오락관련 서비스업": {
+        "industry": "유원지 및 기타 오락관련 서비스업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "상품 종합 도매업": {
+        "industry": "상품 종합 도매업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "종합 소매업": {
+        "industry": "종합 소매업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "의약품 제조업": {
+        "industry": "의약품 제조업",
+        "sectorId": "HEALTH",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "연료용 가스 제조 및 배관공급업": {
+        "industry": "연료용 가스 제조 및 배관공급업",
+        "sectorId": "UTIL",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "광고업": {
+        "industry": "광고업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 신품 부품 제조업": {
+        "industry": "자동차 신품 부품 제조업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "생활용품 도매업": {
+        "industry": "생활용품 도매업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 상품 전문 소매업": {
+        "industry": "기타 상품 전문 소매업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "구조용 금속제품, 탱크 및 증기발생기 제조업": {
+        "industry": "구조용 금속제품, 탱크 및 증기발생기 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "전기 및 통신 공사업": {
+        "industry": "전기 및 통신 공사업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "음·식료품 및 담배 도매업": {
+        "industry": "음·식료품 및 담배 도매업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "봉제의복 제조업": {
+        "industry": "봉제의복 제조업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기초 의약물질 제조업": {
+        "industry": "기초 의약물질 제조업",
+        "sectorId": "HEALTH",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "화학섬유 제조업": {
+        "industry": "화학섬유 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "도로 화물 운송업": {
+        "industry": "도로 화물 운송업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "알코올음료 제조업": {
+        "industry": "알코올음료 제조업",
+        "sectorId": "CS",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "합성고무 및 플라스틱 물질 제조업": {
+        "industry": "합성고무 및 플라스틱 물질 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "시멘트, 석회, 플라스터 및 그 제품 제조업": {
+        "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "비알코올음료 및 얼음 제조업": {
+        "industry": "비알코올음료 및 얼음 제조업",
+        "sectorId": "CS",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "의료용 기기 제조업": {
+        "industry": "의료용 기기 제조업",
+        "sectorId": "HEALTH",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "증기, 냉·온수 및 공기조절 공급업": {
+        "industry": "증기, 냉·온수 및 공기조절 공급업",
+        "sectorId": "UTIL",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "플라스틱제품 제조업": {
+        "industry": "플라스틱제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "회사 본부 및 경영 컨설팅 서비스업": {
+        "industry": "회사 본부 및 경영 컨설팅 서비스업",
+        "sectorId": "UNKNOWN",
+        "basis": "industry-map",
+        "reviewRequired": true
+      },
+      "의료용품 및 기타 의약 관련제품 제조업": {
+        "industry": "의료용품 및 기타 의약 관련제품 제조업",
+        "sectorId": "HEALTH",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 전기장비 제조업": {
+        "industry": "기타 전기장비 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외": {
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "그외 기타 전문, 과학 및 기술 서비스업": {
+        "industry": "그외 기타 전문, 과학 및 기술 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 비금속 광물제품 제조업": {
+        "industry": "기타 비금속 광물제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "통신 및 방송 장비 제조업": {
+        "industry": "통신 및 방송 장비 제조업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "가정용 기기 제조업": {
+        "industry": "가정용 기기 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "텔레비전 방송업": {
+        "industry": "텔레비전 방송업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "유리 및 유리제품 제조업": {
+        "industry": "유리 및 유리제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "일반 및 생활 숙박시설 운영업": {
+        "industry": "일반 및 생활 숙박시설 운영업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업": {
+        "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "영화, 비디오물, 방송프로그램 제작 및 배급업": {
+        "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+        "sectorId": "COMM",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "보험 및 연금관련 서비스업": {
+        "industry": "보험 및 연금관련 서비스업",
+        "sectorId": "FIN",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "일반 교습 학원": {
+        "industry": "일반 교습 학원",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기계장비 및 관련 물품 도매업": {
+        "industry": "기계장비 및 관련 물품 도매업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "나무제품 제조업": {
+        "industry": "나무제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "신탁업 및 집합투자업": {
+        "industry": "신탁업 및 집합투자업",
+        "sectorId": "FIN",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "가죽, 가방 및 유사제품 제조업": {
+        "industry": "가죽, 가방 및 유사제품 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 정보 서비스업": {
+        "industry": "기타 정보 서비스업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "내화, 비내화 요업제품 제조업": {
+        "industry": "내화, 비내화 요업제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "부동산 임대 및 공급업": {
+        "industry": "부동산 임대 및 공급업",
+        "sectorId": "RE",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "제재 및 목재 가공업": {
+        "industry": "제재 및 목재 가공업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "운송장비 임대업": {
+        "industry": "운송장비 임대업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 판매업": {
+        "industry": "자동차 판매업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "영상 및 음향기기 제조업": {
+        "industry": "영상 및 음향기기 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "가구 제조업": {
+        "industry": "가구 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "건물설비 설치 공사업": {
+        "industry": "건물설비 설치 공사업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "개인 및 가정용품 임대업": {
+        "industry": "개인 및 가정용품 임대업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차용 엔진 및 자동차 제조업": {
+        "industry": "자동차용 엔진 및 자동차 제조업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "떡, 빵 및 과자류 제조업": {
+        "industry": "떡, 빵 및 과자류 제조업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "신발 및 신발 부분품 제조업": {
+        "industry": "신발 및 신발 부분품 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "산업용 기계 및 장비 임대업": {
+        "industry": "산업용 기계 및 장비 임대업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "펄프, 종이 및 판지 제조업": {
+        "industry": "펄프, 종이 및 판지 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "산업용 농·축산물 및 동·식물 도매업": {
+        "industry": "산업용 농·축산물 및 동·식물 도매업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "수산물 가공 및 저장 처리업": {
+        "industry": "수산물 가공 및 저장 처리업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "여행사 및 기타 여행보조 서비스업": {
+        "industry": "여행사 및 기타 여행보조 서비스업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "섬유, 의복, 신발 및 가죽제품 소매업": {
+        "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "가전제품 및 정보통신장비 소매업": {
+        "industry": "가전제품 및 정보통신장비 소매업",
+        "sectorId": "IT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "동물용 사료 및 조제식품 제조업": {
+        "industry": "동물용 사료 및 조제식품 제조업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "연료 소매업": {
+        "industry": "연료 소매업",
+        "sectorId": "ENERGY",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 금속 가공제품 제조업": {
+        "industry": "기타 금속 가공제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기반조성 및 시설물 축조관련 전문공사업": {
+        "industry": "기반조성 및 시설물 축조관련 전문공사업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "서적, 잡지 및 기타 인쇄물 출판업": {
+        "industry": "서적, 잡지 및 기타 인쇄물 출판업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 사업지원 서비스업": {
+        "industry": "기타 사업지원 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "초등 교육기관": {
+        "industry": "초등 교육기관",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "육상 여객 운송업": {
+        "industry": "육상 여객 운송업",
+        "sectorId": "IND",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "도축, 육류 가공 및 저장 처리업": {
+        "industry": "도축, 육류 가공 및 저장 처리업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "곡물가공품, 전분 및 전분제품 제조업": {
+        "industry": "곡물가공품, 전분 및 전분제품 제조업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 부품 및 내장품 판매업": {
+        "industry": "자동차 부품 및 내장품 판매업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "컴퓨터 및 주변장치 제조업": {
+        "industry": "컴퓨터 및 주변장치 제조업",
+        "sectorId": "IT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "금속 주조업": {
+        "industry": "금속 주조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "골판지, 종이 상자 및 종이용기 제조업": {
+        "industry": "골판지, 종이 상자 및 종이용기 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "비료, 농약 및 살균, 살충제 제조업": {
+        "industry": "비료, 농약 및 살균, 살충제 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "직물직조 및 직물제품 제조업": {
+        "industry": "직물직조 및 직물제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "스포츠 서비스업": {
+        "industry": "스포츠 서비스업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 종이 및 판지 제품 제조업": {
+        "industry": "기타 종이 및 판지 제품 제조업",
+        "sectorId": "MAT",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "악기 제조업": {
+        "industry": "악기 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "동·식물성 유지 및 낙농제품 제조업": {
+        "industry": "동·식물성 유지 및 낙농제품 제조업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "어로 어업": {
+        "industry": "어로 어업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "방적 및 가공사 제조업": {
+        "industry": "방적 및 가공사 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "재 보험업": {
+        "industry": "재 보험업",
+        "sectorId": "FIN",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "사진장비 및 광학기기 제조업": {
+        "industry": "사진장비 및 광학기기 제조업",
+        "sectorId": "IT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 교육기관": {
+        "industry": "기타 교육기관",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "창작 및 예술관련 서비스업": {
+        "industry": "창작 및 예술관련 서비스업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "그외 기타 제품 제조업": {
+        "industry": "그외 기타 제품 제조업",
+        "sectorId": "UNKNOWN",
+        "basis": "industry-map",
+        "reviewRequired": true
+      },
+      "편조의복 제조업": {
+        "industry": "편조의복 제조업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "기타 생활용품 소매업": {
+        "industry": "기타 생활용품 소매업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 전문 서비스업": {
+        "industry": "기타 전문 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 과학기술 서비스업": {
+        "industry": "기타 과학기술 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기타 섬유제품 제조업": {
+        "industry": "기타 섬유제품 제조업",
+        "sectorId": "MAT",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "의복 액세서리 제조업": {
+        "industry": "의복 액세서리 제조업",
+        "sectorId": "CD",
+        "basis": "source-industry",
+        "reviewRequired": false
+      },
+      "운동 및 경기용구 제조업": {
+        "industry": "운동 및 경기용구 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "전구 및 조명장치 제조업": {
+        "industry": "전구 및 조명장치 제조업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "시장조사 및 여론조사업": {
+        "industry": "시장조사 및 여론조사업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "과실, 채소 가공 및 저장 처리업": {
+        "industry": "과실, 채소 가공 및 저장 처리업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "무점포 소매업": {
+        "industry": "무점포 소매업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "작물 재배업": {
+        "industry": "작물 재배업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 차체나 트레일러 제조업": {
+        "industry": "자동차 차체나 트레일러 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "폐기물 처리업": {
+        "industry": "폐기물 처리업",
+        "sectorId": "UTIL",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "영상·오디오물 제공 서비스업": {
+        "industry": "영상·오디오물 제공 서비스업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "교육지원 서비스업": {
+        "industry": "교육지원 서비스업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "자동차 재제조 부품 제조업": {
+        "industry": "자동차 재제조 부품 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "실내건축 및 건축마무리 공사업": {
+        "industry": "실내건축 및 건축마무리 공사업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "기록매체 복제업": {
+        "industry": "기록매체 복제업",
+        "sectorId": "COMM",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "음·식료품 및 담배 소매업": {
+        "industry": "음·식료품 및 담배 소매업",
+        "sectorId": "CS",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "사업시설 유지·관리 서비스업": {
+        "industry": "사업시설 유지·관리 서비스업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "전문디자인업": {
+        "industry": "전문디자인업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "귀금속 및 장신용품 제조업": {
+        "industry": "귀금속 및 장신용품 제조업",
+        "sectorId": "CD",
+        "basis": "industry-map",
+        "reviewRequired": false
+      },
+      "인쇄 및 인쇄관련 산업": {
+        "industry": "인쇄 및 인쇄관련 산업",
+        "sectorId": "IND",
+        "basis": "industry-map",
+        "reviewRequired": false
+      }
+    }
+  },
+  "unknownNames": [
+    "",
+    "업종 미분류",
+    "미분류",
+    "Unknown",
+    "N/A",
+    "기타",
+    "Other",
+    "섹터 미분류"
+  ]
+}
